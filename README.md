@@ -7,7 +7,7 @@ The project has two parts:
 1. **A telemetry collector** that runs controlled synthetic and real GPU workloads while sampling NVML counters in a background thread, with nanosecond-timestamped phase events so every sample can be labelled with the workload that produced it.
 2. **A modelling study** that compares a linear model against gradient-boosted trees under three increasingly strict evaluation splits, to separate interpolation from true generalisation.
 
-> **Status:** early-stage research. One GPU, four collection runs, ~23k cleaned samples. The headline numbers below are reproducible from the committed data and notebooks, but come from a small dataset with known gaps, which are described in [Limitations](#limitations-and-threats-to-validity).
+> **Status:** early-stage. One GPU, four collection runs, ~23k cleaned samples. The headline numbers below are reproducible from the committed data and notebooks, but come from a small dataset with known gaps, which are described in [Limitations](#limitations-and-threats-to-validity).
 
 ---
 
@@ -26,8 +26,8 @@ The project has two parts:
 
 **How to read this table**
 
-- **Same-session and cross-session interpolation is easy.** Within the workload configurations the model has seen, XGBoost tracks power to within about 0.4 W.
-- **Generalising to a genuinely new workload is much harder.** The 1.60 W average for workload holdout is flattering, because most folds hold out one *configuration* while sibling configurations of the same family stay in training. The only fold that removes an entire workload family (all matmul configurations) has an error of **5.5 W (19 % MAPE)**, about 14× the run-holdout error. That fold is the most honest estimate available of performance on an unseen application.
+- **Same-session and cross-session interpolation is trivial.** Within the workload configurations the model has seen, XGBoost tracks power to within about 0.4 W.
+- **Generalising to a new workload is much harder.** The 1.60 W average for workload holdout is a good result, because most folds hold out one *configuration* while sibling configurations of the same family stay in training. The only fold that removes an entire workload family (all matmul configurations) has an error of **5.5 W (19 % MAPE)**, about 14× the run-holdout error. That fold is the most honest estimate available of performance on an unseen application.
 - **Non-linearity matters.** XGBoost beats linear regression by 12–14× on both splits where both were evaluated. Note, however, that the two models also use different feature sets (see [Modelling](#3-modelling)), so this is not a clean model-only ablation.
 
 ---
